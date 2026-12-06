@@ -8,7 +8,7 @@
 <meta property="og:description" content="2027년 3월 20일 토요일 오후 1시 30분 · 명동 라루체 5층 그레이스홀">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dbbig-0118.github.io/wedding/">
-<meta property="og:image" content="https://dbbig-0118.github.io/wedding/img/share2.jpg">
+<meta property="og:image" content="https://dbbig-0118.github.io/wedding/img/share3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .intro.gone{display:none}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
 .door.l{left:0}.door.r{right:0}
-.door img{position:absolute;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 38%;animation:kb 14s ease-out forwards}
+.door img{position:absolute;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 25%;animation:kb 14s ease-out forwards}
 .door.l img{left:0}.door.r img{right:0}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,.25),rgba(20,14,12,.05) 35%,rgba(20,14,12,.55) 75%,rgba(20,14,12,.8))}
 .intro.open .door.l{transform:translateX(-101%)}.intro.open .door.r{transform:translateX(101%)}
@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="청첩장 열기">
-  <div class="door l"><img src="img/intro.jpg" alt=""></div><div class="door r"><img src="img/intro.jpg" alt=""></div>
+  <div class="door l"><img src="img/intro2.jpg" alt=""></div><div class="door r"><img src="img/intro2.jpg" alt=""></div>
   <div class="spk" id="spk"></div>
   <div class="ic">
     <div class="t1">WE ARE GETTING MARRIED</div>
@@ -540,7 +540,7 @@ if(CONFIG.kakaoKey){kakaoReady=new Promise(res=>{const s=document.createElement(
 $('kshare').onclick=async()=>{
   if(kakaoReady&&await kakaoReady){
     const base=CONFIG.siteUrl.replace(/\/?$/,'/');
-    try{Kakao.Share.sendDefault({objectType:'feed',content:{title:'임수재 ♥ 김민정 결혼합니다',description:'2027년 3월 20일 토요일 오후 1시 30분\n명동 라루체 5층 그레이스홀',imageUrl:base+'img/share2.jpg',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}}]});return}catch(e){}
+    try{Kakao.Share.sendDefault({objectType:'feed',content:{title:'임수재 ♥ 김민정 결혼합니다',description:'2027년 3월 20일 토요일 오후 1시 30분\n명동 라루체 5층 그레이스홀',imageUrl:base+'img/share3.jpg',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}}]});return}catch(e){}
   }
   copy(CONFIG.siteUrl,'링크가');setTimeout(()=>toast('카카오톡 대화창에 붙여넣어 보내주세요'),1700);
 };
