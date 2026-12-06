@@ -8,7 +8,7 @@
 <meta property="og:description" content="2027년 3월 20일 토요일 오후 1시 30분 · 명동 라루체 5층 그레이스홀">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dbbig-0118.github.io/wedding/">
-<meta property="og:image" content="https://dbbig-0118.github.io/wedding/img/share3.jpg">
+<meta property="og:image" content="https://dbbig-0118.github.io/wedding/img/share4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .parents{display:grid;grid-template-columns:auto auto auto;row-gap:12px;margin:34px auto 0;width:fit-content;align-items:center}
 .parents i{font-style:normal;font-size:15px;color:var(--sub);white-space:nowrap;text-align:left;line-height:1.6}
 .parents .rel{padding:0 14px 0 6px}
+.parents b{font-weight:700}
+.sg{color:light-dark(#3b8bd0,#86c3f0)!important}
+.sb{color:var(--pink)!important}
 .parents strong{color:var(--ink);font-size:18px;padding-left:14px;text-align:left;white-space:nowrap;border-left:1px solid var(--ink);line-height:1.3}
 .diary{margin:44px auto 0;max-width:360px}
 .diary img{width:100%;display:block;border-radius:6px}
@@ -123,8 +126,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="msg">부부라는 이름으로 써 내려갈<br>첫 페이지에<br>소중한 분들을 초대합니다.</p>
   <p class="msg">따뜻한 발걸음으로 오셔서<br>저희의 시작을 축복해 주세요.</p>
   <div class="parents">
-    <i>임훈호 · 유승애의</i><i class="rel">아들</i><strong>임수재</strong>
-    <i>김용우 · 예영희의</i><i class="rel">딸</i><strong>김민정</strong>
+    <i><b class="sg">임훈호 · 유승애</b>의</i><i class="rel">아들</i><strong class="sg">임수재</strong>
+    <i><b class="sb">김용우 · 예영희</b>의</i><i class="rel">딸</i><strong class="sb">김민정</strong>
   </div>
 </section>
 
@@ -253,21 +256,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
-<style>
-.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ct{border:1px solid var(--line);border-radius:14px;padding:16px 10px}
-.ct small{display:block;font-size:13px;color:var(--sub)}
-.ct strong{display:block;font-size:17px;margin:2px 0}
-.ct .num{font-size:13px;color:var(--sub);white-space:nowrap;margin-bottom:10px}
-.ct .acts{display:flex;justify-content:center;gap:8px}
-.ct a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--pink)}
-.ct svg{width:19px;height:19px}
-</style>
-<section>
-  <p class="en">CONTACT</p>
-  <h2>축하 연락하기</h2>
-  <div class="contacts" id="contacts"></div>
-</section>
 
 <style>
 .acc{text-align:left;display:grid;gap:12px}
@@ -278,6 +266,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acc details[open] summary::after{content:"－"}
 .acc .row{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .acc .row small{display:block;font-size:13px;color:var(--sub)}
+.acc .an{color:var(--ink);font-weight:700;font-size:14px}
 .acc .row span{font-size:15px;white-space:nowrap}
 .acc .row .btn{min-height:38px;font-size:13px;padding:0 12px;flex:none}
 .acc .tbd span{color:var(--sub)}
@@ -422,15 +411,9 @@ $('lbx').onclick=close;$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(
 $('track').addEventListener('scroll',()=>{const t=$('track');const i=Math.round(t.scrollLeft/t.clientWidth);if(i!=cur){cur=i;$('pos').textContent=(i+1)+' / '+photos.length}},{passive:true});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')go(cur-1);if(e.key=='ArrowRight')go(cur+1)});
 
-/* 연락처 */
-const tel='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
-const sms='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm6 5H7v-2h6zm4-6H7V6h10z"/></svg>';
-const people=[['신랑','임수재','010-8576-8571'],['신부','김민정','010-4516-6986'],['신랑 아버지','임훈호','010-8950-8571'],['신부 아버지','김용우','010-5033-5731'],['신랑 어머니','유승애','010-8757-8571'],['신부 어머니','예영희','010-5033-8358']];
-$('contacts').innerHTML=people.map(([r,n,p])=>{const d=p.replace(/-/g,'');return `<div class="ct"><small>${r}</small><strong>${n}</strong><div class="num">${p}</div><div class="acts"><a href="tel:${d}" aria-label="${n}에게 전화">${tel}</a><a href="sms:${d}" aria-label="${n}에게 문자">${sms}</a></div></div>`}).join('');
-
 /* 계좌 */
 const acc=[['신랑측',[['신랑','임수재','신한은행','110-403-779589'],['신랑 아버지','임훈호','하나은행','238-890425-91107'],['신랑 어머니','유승애','농협은행','137-02-327621']]],['신부측',[['신부','김민정','하나은행','123-910647-80807'],['신부 아버지','김용우','하나은행','443-890002-71907'],['신부 어머니','예영희','농협은행','815087-52-091795']]]];
-$('acc').innerHTML=acc.map(([t,rows])=>`<details><summary>${t} 계좌번호</summary>${rows.map(([r,n,b,no])=>no?`<div class="row"><div><small>${r} · ${n}</small><span>${b} ${no}</span></div><button class="btn" data-copy="${b} ${no}">복사</button></div>`:`<div class="row tbd"><div><small>${r}</small><span>추후 업데이트 예정</span></div></div>`).join('')}</details>`).join('');
+$('acc').innerHTML=acc.map(([t,rows])=>`<details><summary>${t} 계좌번호</summary>${rows.map(([r,n,b,no])=>no?`<div class="row"><div><small>${r} · <b class="an">${n}</b></small><span>${b} ${no}</span></div><button class="btn" data-copy="${b} ${no}">복사</button></div>`:`<div class="row tbd"><div><small>${r}</small><span>추후 업데이트 예정</span></div></div>`).join('')}</details>`).join('');
 
 /* ===== 배경음악: 신랑·신부가 준비한 피아노곡 (bgm.mp3) ===== */
 const music=(()=>{
@@ -540,7 +523,7 @@ if(CONFIG.kakaoKey){kakaoReady=new Promise(res=>{const s=document.createElement(
 $('kshare').onclick=async()=>{
   if(kakaoReady&&await kakaoReady){
     const base=CONFIG.siteUrl.replace(/\/?$/,'/');
-    try{Kakao.Share.sendDefault({objectType:'feed',content:{title:'임수재 ♥ 김민정 결혼합니다',description:'2027년 3월 20일 토요일 오후 1시 30분\n명동 라루체 5층 그레이스홀',imageUrl:base+'img/share3.jpg',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}}]});return}catch(e){}
+    try{Kakao.Share.sendDefault({objectType:'feed',content:{title:'임수재 ♥ 김민정 결혼합니다',description:'2027년 3월 20일 토요일 오후 1시 30분\n명동 라루체 5층 그레이스홀',imageUrl:base+'img/share4.jpg',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:CONFIG.siteUrl,webUrl:CONFIG.siteUrl}}]});return}catch(e){}
   }
   copy(CONFIG.siteUrl,'링크가');setTimeout(()=>toast('카카오톡 대화창에 붙여넣어 보내주세요'),1700);
 };
