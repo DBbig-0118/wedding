@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="cover">
   <svg class="arc" viewBox="0 0 340 90" aria-label="Wedding Day"><path id="ap" d="M30,86 Q170,-6 310,86" fill="none"/><text text-anchor="middle"><textPath href="#ap" startOffset="50%">WEDDING DAY</textPath></text></svg>
-  <div class="arch ph"><img src="img/main.jpg" alt="소파에 나란히 앉아 웃고 있는 임수재와 김민정" fetchpriority="high"></div>
+  <div class="arch ph"><img src="img/main.jpg" alt="손을 잡고 웃고 있는 임수재와 김민정" fetchpriority="high"></div>
   <p class="when">2027. 03. 20 &nbsp;SAT&nbsp; 1:30 PM</p>
   <p class="names">임수재<span>&amp;</span>김민정</p>
   <p class="names" style="font-size:14px;color:var(--sub);margin-top:4px">명동 라루체 5층 그레이스홀</p>
@@ -409,7 +409,7 @@ const tick=()=>{
 tick();setInterval(tick,1000);
 
 /* 갤러리 */
-const photos=['01','21','03','02','04','05','06','07','08','09','10','11','12','13','14','15','16','18','19','20'];
+const photos=['01','21','03','02','04','05','06','07','22','09','10','11','12','13','14','15','16','18','19','20'];
 const SHOW=9,rest=photos.length-SHOW;
 $('gal').innerHTML=photos.slice(0,SHOW).map((n,i)=>`<button data-i="${i}" aria-label="${i+1}번째 사진 크게 보기"><img src="img/t${n}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">${i===SHOW-1&&rest>0?`<span class="plus">+${rest}</span>`:''}</button>`).join('');
 $('track').innerHTML=photos.map((n,i)=>`<div class="slide"><img src="img/g${n}.jpg" alt="웨딩 사진 ${i+1}" loading="lazy"></div>`).join('');
