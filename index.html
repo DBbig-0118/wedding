@@ -640,7 +640,7 @@ const OPT=[
  {k:'po',l:'포즈',n:['기본','손 흔들기','만세']}
 ];
 const len=o=>(o.n||o.c).length;
-const GROOM={g:1,h:11,hc:0,ec:0,s:1,ex:1,tt:7,tc:17,bt:0,bc:0,sh:1,ha:0,it:0,pt:0,po:0},BRIDE={g:0,h:1,hc:2,ec:1,s:0,ex:1,tt:9,tc:0,bt:5,bc:6,sh:1,ha:0,it:0,pt:0,po:0};
+const GROOM={g:1,h:11,hc:0,ec:0,s:1,ex:1,tt:7,tc:17,bt:0,bc:0,sh:1,ha:0,it:0,pt:0,po:0},BRIDE={g:0,h:5,hc:0,ec:1,s:0,ex:1,tt:9,tc:0,bt:5,bc:6,sh:1,ha:0,it:0,pt:0,po:0};
 const enc=L=>'2:'+OPT.map(o=>L[o.k]).join(',');
 const fixG=L=>{OPT.forEach(o=>{if(o.g&&!o.g[L.g].includes(L[o.k]))L[o.k]=o.g[L.g][0]});return L};
 const dec=str=>{if(!/^2:(\d{1,2},){12,24}\d{1,2}$/.test(str||''))return null;const v=str.slice(2).split(',').map(Number);const L={};OPT.forEach((o,i)=>L[o.k]=Math.min(v[i]||0,len(o)-1));return fixG(L)};
@@ -930,13 +930,17 @@ function render(L,frame,special){
   if(hs===3)dots([[25,6],[26,6],[26,7]],'#ff6f91');
   if(hs===6)dots([[5,34],[6,34],[7,34],[8,34],[25,34],[26,34],[27,34],[28,34]],'#ff6f91');
   if(hs===7)dots([[15,2],[16,1],[17,1],[18,2],[16,2],[17,2]],'#ff6f91');
-  if(hs===5)dots([[13,3],[14,3],[19,3],[20,3]],'#ff6f91');
+  if(hs===5&&!bride)dots([[13,3],[14,3],[19,3],[20,3]],'#ff6f91');
 
   /* ---------- 머리장식 ---------- */
   const a=bride?100:special?0:L.ha;
   const accC=lum(tc)>215?'#e2577c':tc;
   const hatC=lum(tc)>215||groom?'#3b8bd0':tc;
-  if(a===100){dots([[12,2],[13,1],[14,2],[15,0],[16,-1],[17,-1],[18,0],[19,2],[20,1],[21,2],[13,2],[14,1],[16,0],[17,0],[19,1],[20,2]],'#f2c14e');dots([[16,0],[17,0]],'#ffffff');dots([[13,1],[20,1]],'#ff9ad0')}
+  if(a===100){/* 보석 티아라: 금테 + 가운데 큰 보석 + 양옆 작은 보석 */Z++;const G='#f2c14e',GD='#c9962e',GL='#fff1b8',D='#ffffff',J='#6fc3ff',JR='#ff7a9c';
+    for(let x=9;x<=24;x++){const y=x<=10||x>=23?6:5;put(x,y,G,'tia',GD)}
+    dots([[11,4],[13,4],[15,3],[16,2],[17,2],[18,3],[20,4],[22,4],[12,4],[21,4],[14,4],[19,4],[15,4],[18,4],[16,3],[17,3],[16,4],[17,4]],G);
+    dots([[16,1],[17,1]],GL);dots([[16,3],[17,3],[16,4],[17,4]],J);dots([[16,3]],D);
+    dots([[12,4],[21,4]],JR);dots([[14,4],[19,4]],D);dots([[10,5],[23,5],[13,5],[20,5]],GL)}
   if(a===1){fill([[2,20,22],[3,19,23],[4,19,23],[5,20,22]],'#ff6f91','acc');fill([[2,25,27],[3,24,28],[4,24,28],[5,25,27]],'#ff6f91','acc');fill(R(23,3,24,4),'#e2577c','acc')}
   if(a===2){dots([[24,7],[23,8],[25,8],[24,9]],'#ffffff');dots([[24,8]],'#ffd36b');dots([[26,9],[26,10]],'#5bb37a')}
   if(a===3){Z++;for(let x=7;x<=26;x++){const y=Math.round(9-Math.sin((x-6.5)/20.5*Math.PI)*5.6);put(x,y,'#ff6f91','acc','#ff6f91');put(x,y+1,'#ff6f91','acc','#ff6f91')}}
