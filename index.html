@@ -376,7 +376,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .csw{width:34px;height:34px;border:2px solid #2a2020;border-radius:6px;background:var(--c);padding:0;position:relative}
 .csw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #e2577c}
 .csw.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 14px sans-serif;color:#fff;text-shadow:0 0 2px #2a2020,0 0 2px #2a2020}
-.cnote{font-size:12px;color:var(--sub);margin:-4px 0 0}
+.cnote{font-size:12px;color:var(--sub);margin:-4px 0 0;overflow:hidden;line-height:1.5}
+.cnote.err{color:#c0392b}.cnote .pthumb{width:44px;height:44px;border-radius:50%;border:2px solid #2a2020;vertical-align:middle;margin:0 8px 2px 0;float:left}.cnote b{color:#2a2020}
+
 
 .md h3{margin:0 0 4px;font-size:18px;text-align:center}
 .md label{font-size:13px;color:var(--sub);display:grid;gap:4px}
@@ -429,7 +431,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="ctabs" id="ctabs" role="tablist"><button type="button" role="tab" data-t="0">😊 얼굴</button><button type="button" role="tab" data-t="1">💇 헤어</button><button type="button" role="tab" data-t="2">👕 옷</button><button type="button" role="tab" data-t="3">🐶 소품</button></div>
     </div>
     <div class="cpanel" id="cpanel"></div>
-    <p class="cnote" id="cnote">사진은 색깔만 읽어서 비슷하게 꾸며드려요. 사진은 어디에도 저장되지 않아요.</p>
+    <p class="cnote" id="cnote">사진 속 얼굴·머리·옷을 읽어서 비슷하게 꾸며드려요. 사진은 이 기기에서만 분석하고 저장·전송되지 않아요.</p>
     <div class="two">
       <label>이름<input id="wn" maxlength="20" autocomplete="name" required></label>
       <label>비밀번호 (삭제용 4자 이상)<input id="wp" type="password" maxlength="20" minlength="4" required></label>
@@ -468,6 +470,7 @@ footer .hand{font-size:24px;color:var(--pink);margin-top:10px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="lib/photolook.js"></script>
 <script>
 {
 /* ===== 설정: GitHub Pages로 옮길 때 이 세 줄만 채우면 됩니다 ===== */
@@ -1060,25 +1063,20 @@ $('ctabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]
 $('gsel').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=+b.dataset.g;if(g===myLook.g)return;
   const keep={hc:myLook.hc,s:myLook.s,ec:myLook.ec,tc:myLook.tc,bc:myLook.bc,ex:myLook.ex,pt:myLook.pt,po:myLook.po};myLook=Object.assign(AV2.rand(null,g),keep);drawOpts();drawPrev()});
 $('crand').onclick=()=>{myLook=AV2.rand(null,myLook.g);drawOpts();drawPrev()};
-const nearest=(rgb,list)=>{let best=0,bd=1e9;list.forEach((h,i)=>{const n=parseInt(h.slice(1),16);const d=((n>>16)-rgb[0])**2*.3+((n>>8&255)-rgb[1])**2*.59+((n&255)-rgb[2])**2*.11;if(d<bd){bd=d;best=i}});return best};
-const regionColor=(d,S,x0,y0,x1,y1,filter)=>{const bins=new Map();for(let y=Math.floor(y0*S);y<Math.floor(y1*S);y++)for(let x=Math.floor(x0*S);x<Math.floor(x1*S);x++){const i=(y*S+x)*4,r=d[i],g=d[i+1],b=d[i+2];if(filter&&!filter(r,g,b))continue;const k=(r>>5)<<6|(g>>5)<<3|(b>>5);const e=bins.get(k)||[0,0,0,0];e[0]+=r;e[1]+=g;e[2]+=b;e[3]++;bins.set(k,e)}
-  let top=null;bins.forEach(e=>{if(!top||e[3]>top[3])top=e});return top?[top[0]/top[3],top[1]/top[3],top[2]/top[3]]:null};
-$('cphoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('cnote').textContent='사진을 살펴보는 중…';
-  try{const url=URL.createObjectURL(f);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
-    const S=72,cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d');const sz=Math.min(img.width,img.height);c.drawImage(img,(img.width-sz)/2,(img.height-sz)/2,sz,sz,0,0,S,S);URL.revokeObjectURL(url);
-    const d=c.getImageData(0,0,S,S).data;
-    const skinish=(r,g,b)=>r>95&&g>40&&b>20&&r>g&&r>b&&r-Math.min(g,b)>15&&Math.abs(r-g)>10;
-    const skin=regionColor(d,S,.35,.35,.65,.6,skinish)||regionColor(d,S,.4,.4,.6,.55);
-    const hair=regionColor(d,S,.25,.02,.75,.22,(r,g,b)=>!skinish(r,g,b)&&r+g+b<600);
-    const top=regionColor(d,S,.15,.82,.85,1);
-    const side=regionColor(d,S,.05,.45,.2,.75);
-    if(skin)myLook.s=nearest(skin,OK.s.c);
-    if(hair)myLook.hc=nearest(hair,OK.hc.c);
-    if(top)myLook.tc=nearest(top,OK.tc.c);
-    if(hair&&side&&!myLook.g){const long=Math.hypot(hair[0]-side[0],hair[1]-side[1],hair[2]-side[2])<55;if(long&&![0,1,2,3,6,7].includes(myLook.h))myLook.h=0;if(!long&&[0,1,7].includes(myLook.h))myLook.h=4}
-    myLook.ex=1;drawOpts();drawPrev();$('cnote').textContent='사진 색깔로 꾸며봤어요! 아래에서 마음대로 고쳐보세요.';
-  }catch(er){$('cnote').textContent='사진을 읽지 못했어요. 다른 사진으로 해보세요.'}
-  e.target.value=''});
+/* --- 사진으로 꾸미기: PhotoLook v2 (lib/photolook.js) — 얼굴 인식 → 부위별 색 추출 --- */
+$('cphoto').closest('label').addEventListener('click',()=>{try{PhotoLook.warm()}catch(e){}});
+$('cphoto').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const note=$('cnote');note.classList.remove('err');note.textContent='얼굴을 찾는 중이에요… (처음에는 몇 초 걸려요)';
+  try{
+    const r=await PhotoLook.analyze(f,{opt:OK,gender:myLook.g});
+    if(!r.ok){note.textContent=(demo&&r.code==='lib')?'미리보기 화면에서는 사진 분석이 안 돼요. 실제 청첩장 주소(GitHub)에서는 잘 동작해요.':r.msg;note.classList.add('err');return}
+    Object.assign(myLook,r.patch);AV2.fixG(myLook);drawOpts();drawPrev();
+    note.textContent='';r.thumb.className='pthumb';note.append(r.thumb);
+    const t=document.createElement('span');
+    t.innerHTML='<b>사진에서 읽은 것</b> '+r.notes.map(esc).join(' · ')+(r.miss.length?'<br>못 읽은 것: '+r.miss.map(esc).join(', ')+' (그대로 뒀어요)':'')+(r.warn.length?'<br>※ '+r.warn.map(esc).join(' / '):'')+'<br>마음에 안 들면 아래에서 고쳐보세요!';
+    note.append(t);
+  }catch(er){note.textContent='사진을 읽지 못했어요. 다른 사진으로 해보세요.';note.classList.add('err')}
+});
 drawOpts();drawPrev();
 
 /* --- 장면 --- */
