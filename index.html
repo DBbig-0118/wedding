@@ -385,6 +385,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 .md h3{margin:0 0 4px;font-size:18px;text-align:center}
+.sending{position:fixed;inset:0;z-index:16;background:rgba(20,15,15,.55);display:grid;place-items:center;padding:24px}.sending[hidden]{display:none}
+.sbox{background:var(--bg);border:2px solid #2a2020;border-radius:10px;box-shadow:0 4px 0 #2a2020;padding:22px 26px 18px;text-align:center;max-width:300px;width:100%}
+.shop{position:relative;width:68px;height:100px;margin:0 auto 12px}.shop canvas{width:68px;height:100px;image-rendering:pixelated;animation:sendhop .6s steps(2) infinite}
+.shop i{position:absolute;top:10px;left:58px;color:#ff6f91;font-style:normal;font-size:14px;opacity:0;animation:sendheart 1.8s ease-out infinite}.shop i+i{left:0;animation-delay:.9s}
+@keyframes sendhop{50%{transform:translateY(-4px)}}@keyframes sendheart{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
+.sbox .s1{margin:0;font:700 15px/1.6 "Galmuri11",sans-serif;color:#2a2020;word-break:keep-all}.sbox .s2{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.sbox .spn{display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:6px}
 .md label{font-size:13px;color:var(--sub);display:grid;gap:4px}
 .md input,.md textarea{font:16px "Gowun Batang",serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
 .md textarea{min-height:120px;resize:vertical}
@@ -445,6 +452,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="acts"><button type="button" data-close>취소</button><button type="submit">등록하기</button></div>
   </form>
 </div>
+<div class="sending" id="sending" hidden role="status" aria-live="polite"><div class="sbox"><div class="shop"><canvas id="scv" width="34" height="50"></canvas><i>♥</i><i>♥</i></div><p class="s1">수재 <b style="color:#e2577c">♥</b> 민정에게<br>축복의 메시지를 전하고 있어요</p><p class="s2"><i class="spn"></i><span id="smsg">잠시만 기다려 주세요…</span></p></div></div>
 <div class="md" id="mdd">
   <form id="fd" novalidate>
     <h3>방명록 삭제</h3>
@@ -512,12 +520,14 @@ const photos=['01','21','03','02','04','05','06','23','22','09','10','11','12','
 const SHOW=9,rest=photos.length-SHOW;
 $('gal').innerHTML=photos.slice(0,SHOW).map((n,i)=>`<button data-i="${i}" aria-label="${i+1}번째 사진 크게 보기"><img src="img/t${n}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">${i===SHOW-1&&rest>0?`<span class="plus">+${rest}</span>`:''}</button>`).join('');
 $('track').innerHTML=photos.map((n,i)=>`<div class="slide"><img src="img/g${n}.jpg" alt="웨딩 사진 ${i+1}" loading="lazy"></div>`).join('');
-const go=i=>{const s=$('track').children;i=(i+s.length)%s.length;s[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});$('pos').textContent=(i+1)+' / '+s.length;cur=i};
+let glock=-1,glT=0;const gunlock=()=>{glock=-1;clearTimeout(glT)};
+const go=i=>{const s=$('track').children;i=(i+s.length)%s.length;glock=i;clearTimeout(glT);glT=setTimeout(gunlock,1200);s[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});$('pos').textContent=(i+1)+' / '+s.length;cur=i};
 let cur=0;
 $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('lb').classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>{const s=$('track').children[+b.dataset.i];$('track').scrollLeft=s.offsetLeft;cur=+b.dataset.i;$('pos').textContent=(cur+1)+' / '+photos.length})});
 const close=()=>{$('lb').classList.remove('on');document.body.style.overflow=''};
 $('lbx').onclick=close;$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('track').addEventListener('scroll',()=>{const t=$('track');const i=Math.round(t.scrollLeft/t.clientWidth);if(i!=cur){cur=i;$('pos').textContent=(i+1)+' / '+photos.length}},{passive:true});
+$('track').addEventListener('scroll',()=>{const t=$('track');if(glock>=0){clearTimeout(glT);glT=setTimeout(gunlock,180);return}const i=Math.round(t.scrollLeft/t.clientWidth);if(i!=cur){cur=i;$('pos').textContent=(i+1)+' / '+photos.length}},{passive:true});
+$('track').addEventListener('scrollend',gunlock);
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')go(cur-1);if(e.key=='ArrowRight')go(cur+1)});
 
 /* 계좌 */
@@ -1170,12 +1180,16 @@ $('fw').addEventListener('submit',async e=>{
   if(!name||!msg)return $('we').textContent='이름과 메시지를 입력해 주세요.';
   if(pw.length<4)return $('we').textContent='비밀번호는 4자 이상 입력해 주세요.';
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+  const sv=$('scv').getContext('2d');sv.clearRect(0,0,34,50);sv.drawImage($('cpv'),0,0);
+  $('smsg').textContent='잠시만 기다려 주세요…';$('sending').hidden=false;const t0=Date.now();
+  const stm=[setTimeout(()=>$('smsg').textContent='조금만 더 기다려 주세요…',4000),setTimeout(()=>$('smsg').textContent='인터넷이 느리면 조금 더 걸릴 수 있어요',10000)];
+  const done=async()=>{stm.forEach(clearTimeout);const w=900-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));$('sending').hidden=true};
   try{
     const look=AV2.enc(myLook);
     if(demo){list.unshift({id:'l'+Date.now(),name,msg,pw,look,at:new Date().toISOString()})}
     else{const r=await api({action:'add',name,msg,pw,look});if(!r.ok)throw new Error(r.err||'등록 실패');await load()}
-    $('fw').reset();closeMd();shown=Math.max(shown,5);draw();toast('방명록이 등록되었습니다');enter();
-  }catch(er){$('we').textContent=er.message||'등록하지 못했어요. 다시 시도해 주세요.'}
+    await done();$('fw').reset();closeMd();shown=Math.max(shown,5);draw();toast('방명록이 등록되었습니다');enter();
+  }catch(er){await done();$('we').textContent=er.message||'등록하지 못했어요. 다시 시도해 주세요.'}
   btn.disabled=false;
 });
 $('fd').addEventListener('submit',async e=>{
