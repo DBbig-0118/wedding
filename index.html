@@ -276,7 +276,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bt .tm{font:600 27px/1.1 "Num","Cormorant Garamond",serif;letter-spacing:.04em}
 .bt .pl{grid-column:1/-1;font-size:clamp(18px,5.4vw,20px);color:var(--sub);line-height:1.6}
 .bt .pl a{font-size:15px;color:var(--pink);border:1px solid currentColor;border-radius:999px;padding:0 8px;text-decoration:none;margin-left:4px;white-space:nowrap}
-.info .bn{margin-top:14px;font-size:clamp(18px,5.4vw,20px);color:light-dark(#3a3230,#e8e1de)}
+.info .bn{margin-top:76px;font-size:clamp(18px,5.4vw,20px);color:light-dark(#3a3230,#e8e1de)}
 @media(max-width:400px){.info div{padding:16px 16px}.info p{font-size:clamp(18px,5.4vw,20px)}}
 </style>
 <section style="background:var(--paper)">
@@ -309,7 +309,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="en">GALLERY</p>
   <h2>우리의 순간들</h2>
   <div class="gal" id="gal"></div>
-  <p class="galnote">사진을 누르면 넘겨보며 전체 20장을 볼 수 있어요</p>
   
 </section>
 
@@ -412,7 +411,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section style="background:var(--paper)">
   <p class="en">GUESTBOOK</p>
   <h2>방명록</h2>
-  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px">두 사람에게 <b>따뜻한 축하의 말</b>을 남겨주세요.</p>
+  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px;text-wrap:balance">두 사람에게 <b style="font-weight:700;color:light-dark(#3a3230,#e8e1de)">따뜻한 축하의 말</b>을 남겨주세요.</p>
   <div class="scene" id="scene"><canvas id="bg" width="176" height="180"></canvas><div class="crowd" id="crowd"></div><span class="cnt" id="cnt" hidden></span></div>
   <p class="sc-hint">하객 캐릭터를 누르면 축하 메시지가 보여요</p>
   <button class="pbtn" id="write">▶ 방명록 남기고 입장하기</button>
