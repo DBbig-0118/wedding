@@ -183,106 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lb .bar button,.lb .x{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;min-width:44px;height:44px;font-size:21px}
 .lb .x{position:absolute;top:14px;right:14px}
 </style>
-<section style="background:var(--paper)">
-  <div class="cal">
-    <p class="en">CALENDAR</p>
-    <div class="mon">2027 . 03</div>
-    <p class="sub">토요일 오후 1시 30분</p>
-    <div class="grid" id="grid"></div>
-    <p class="dday" id="dday">수재 <span style="color:var(--pink)">♥</span> 민정의 결혼식</p>
-    <div class="count" id="count"></div>
-  </div>
-</section>
-
-<style>
-.map img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
-.addr{margin:18px 0 4px;font-size:21px;font-weight:700}
-.addr2{font-size:16px;color:var(--sub);margin:0}
-.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 6px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;padding:0 6px}
-.btn.full{width:100%;margin-top:8px}
-.mapbox{position:relative}
-.mapbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mapbox .ping{fill:none;stroke:var(--pink);stroke-width:3;transform-origin:322px 196px;transform-box:view-box;animation:ping 1.8s ease-out infinite}
-.mapbox .ping.d2{animation-delay:.9s}
-@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-.way{text-align:left;margin-top:30px;display:grid;gap:14px}
-.wc{position:relative;overflow:hidden;background:var(--paper);border-radius:16px;padding:20px 20px 22px 76px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.wc.go{opacity:1;transform:none}
-.wc .wi{position:absolute;left:18px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .25s}
-.wc.go .wi{transform:none}
-.wc .wi svg{width:24px;height:24px}
-.wc h3{font-size:23px;margin:2px 0 8px;display:flex;gap:8px;align-items:center;line-height:1.3}
-.wc h3 em{font-style:normal;font-size:15px;color:#fff;background:#00a5de;border-radius:999px;padding:2px 10px;font-weight:700}
-.wc p{margin:0;font-size:18px;line-height:1.7}
-.wc .muted{color:var(--sub);font-size:16px}
-.walk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--sub)}
-.walk .bar{flex:1;height:6px;border-radius:9px;background:light-dark(#e9e2df,#3a3533);overflow:hidden;max-width:180px}
-.walk .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#00a5de,var(--pink));transition:width 1.6s ease .6s}
-.wc.go .walk .bar i{width:100%}
-.wc .big{font-size:21px;font-weight:700}
-.wc .big mark{background:linear-gradient(transparent 58%,light-dark(#ffd6e0,#5a2f3b) 58%);color:inherit;padding:0 2px}
-.road{position:relative;height:34px;margin-top:12px;border-bottom:2px dashed light-dark(#ddd3cf,#4a4442)}
-.road .car{position:absolute;left:-40px;bottom:2px;width:38px;height:22px;color:var(--pink);transition:left 2.2s cubic-bezier(.3,.1,.2,1) .5s}
-.wc.go .road .car{left:calc(100% - 82px)}
-.road .pk{position:absolute;right:0;bottom:4px;width:28px;height:28px;border-radius:7px;background:#2f6fd6;color:#fff;font:700 20px/28px sans-serif;text-align:center;transform:scale(.6);opacity:.4;transition:transform .4s cubic-bezier(.3,1.8,.5,1) 2.5s,opacity .4s 2.5s}
-.wc.go .road .pk{transform:none;opacity:1}
-</style>
-<section>
-  <p class="en">GUESTBOOK</p>
-  <h2>방명록</h2>
-  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px">두 사람에게 <b>따뜻한 축하의 말</b>을 남겨주세요.</p>
-  <div class="scene" id="scene"><canvas id="bg" width="176" height="180"></canvas><div class="crowd" id="crowd"></div><span class="cnt" id="cnt" hidden></span></div>
-  <p class="sc-hint">하객 캐릭터를 누르면 축하 메시지가 보여요</p>
-  <button class="pbtn" id="write">▶ 방명록 남기고 입장하기</button>
-  <button class="more" id="listBtn">전체 메시지 보기</button>
-  <div class="gb" id="gb" hidden></div>
-  <button class="more" id="more" hidden>더보기</button>
-  <p class="sample" id="gbnote" hidden>미리보기 모드예요 · 예시 글이 보이고, 새로 쓴 글은 저장되지 않아요</p>
-</section>
-
-<style>
-.info{display:grid;gap:12px;text-align:left}
-.info div{background:var(--paper);border-radius:12px;padding:18px 20px}
-.info h3{margin:0 0 4px;font-size:18px;color:var(--pink)}
-.info p{margin:0;font-size:clamp(18px,5.4vw,20px);text-wrap:pretty}
-.mk{background:linear-gradient(transparent 55%,light-dark(#fbd3de,#7a3347) 55%);padding:0 2px}
-.info h3{font-size:21px}
-.bt{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:2px dashed light-dark(#f3c2cf,#6b3a48);display:grid;gap:16px}
-.bt li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center}
-.bt li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--paper)}
-.bt .bl{font-size:15px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.bt .bl.b2{background:#3b8bd0}
-.bt .tm{font:600 27px/1.1 "Num","Cormorant Garamond",serif;letter-spacing:.04em}
-.bt .pl{grid-column:1/-1;font-size:clamp(18px,5.4vw,20px);color:var(--sub);line-height:1.6}
-.bt .pl a{font-size:15px;color:var(--pink);border:1px solid currentColor;border-radius:999px;padding:0 8px;text-decoration:none;margin-left:4px;white-space:nowrap}
-.info .bn{margin-top:14px;font-size:clamp(18px,5.4vw,20px);color:light-dark(#3a3230,#e8e1de)}
-@media(max-width:400px){.info div{padding:16px 16px}.info p{font-size:clamp(18px,5.4vw,20px)}}
-</style>
-<section style="background:var(--paper)">
-  <p class="en">GALLERY</p>
-  <h2>우리의 순간들</h2>
-  <div class="gal" id="gal"></div>
-  <p class="galnote">사진을 누르면 넘겨보며 전체 20장을 볼 수 있어요</p>
-  
-</section>
-
-
-<style>
-.acc{text-align:left;display:grid;gap:12px}
-.acc details{background:var(--bg);border-radius:12px;overflow:hidden}
-.acc summary{list-style:none;cursor:pointer;padding:0 20px;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"＋";color:var(--pink)}
-.acc details[open] summary::after{content:"－"}
-.acc .row{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.acc .row small{display:block;font-size:15px;color:var(--sub)}
-.acc .an{color:var(--ink);font-weight:700;font-size:16px}
-.acc .row span{font-size:17px;white-space:nowrap}
-.acc .row .btn{min-height:38px;font-size:15px;padding:0 12px;flex:none}
-.acc .tbd span{color:var(--sub)}
-</style>
-<section class="map">
+<section class="map" style="background:var(--paper)">
   <p class="en">LOCATION</p>
   <h2>오시는 길</h2>
   <div class="mapbox">
@@ -317,6 +218,99 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
   </div>
+</section>
+
+<style>
+.map img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.addr{margin:18px 0 4px;font-size:21px;font-weight:700}
+.addr2{font-size:16px;color:var(--sub);margin:0}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;padding:0 6px}
+.btn.full{width:100%;margin-top:8px}
+.mapbox{position:relative}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapbox .ping{fill:none;stroke:var(--pink);stroke-width:3;transform-origin:322px 196px;transform-box:view-box;animation:ping 1.8s ease-out infinite}
+.mapbox .ping.d2{animation-delay:.9s}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.way{text-align:left;margin-top:30px;display:grid;gap:14px}
+.wc{position:relative;overflow:hidden;background:var(--bg);border-radius:16px;padding:20px 20px 22px 76px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.wc.go{opacity:1;transform:none}
+.wc .wi{position:absolute;left:18px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .25s}
+.wc.go .wi{transform:none}
+.wc .wi svg{width:24px;height:24px}
+.wc h3{font-size:23px;margin:2px 0 8px;display:flex;gap:8px;align-items:center;line-height:1.3}
+.wc h3 em{font-style:normal;font-size:15px;color:#fff;background:#00a5de;border-radius:999px;padding:2px 10px;font-weight:700}
+.wc p{margin:0;font-size:18px;line-height:1.7}
+.wc .muted{color:var(--sub);font-size:16px}
+.walk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--sub)}
+.walk .bar{flex:1;height:6px;border-radius:9px;background:light-dark(#e9e2df,#3a3533);overflow:hidden;max-width:180px}
+.walk .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#00a5de,var(--pink));transition:width 1.6s ease .6s}
+.wc.go .walk .bar i{width:100%}
+.wc .big{font-size:21px;font-weight:700}
+.wc .big mark{background:linear-gradient(transparent 58%,light-dark(#ffd6e0,#5a2f3b) 58%);color:inherit;padding:0 2px}
+.road{position:relative;height:34px;margin-top:12px;border-bottom:2px dashed light-dark(#ddd3cf,#4a4442)}
+.road .car{position:absolute;left:-40px;bottom:2px;width:38px;height:22px;color:var(--pink);transition:left 2.2s cubic-bezier(.3,.1,.2,1) .5s}
+.wc.go .road .car{left:calc(100% - 82px)}
+.road .pk{position:absolute;right:0;bottom:4px;width:28px;height:28px;border-radius:7px;background:#2f6fd6;color:#fff;font:700 20px/28px sans-serif;text-align:center;transform:scale(.6);opacity:.4;transition:transform .4s cubic-bezier(.3,1.8,.5,1) 2.5s,opacity .4s 2.5s}
+.wc.go .road .pk{transform:none;opacity:1}
+</style>
+<section>
+  <p class="en">ACCOUNT</p>
+  <h2>마음 전하실 곳</h2>
+  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+  <div class="acc" id="acc"></div>
+</section>
+
+<style>
+.info{display:grid;gap:12px;text-align:left}
+.info div{background:var(--paper);border-radius:12px;padding:18px 20px}
+.info h3{margin:0 0 4px;font-size:18px;color:var(--pink)}
+.info p{margin:0;font-size:clamp(18px,5.4vw,20px);text-wrap:pretty}
+.mk{background:linear-gradient(transparent 55%,light-dark(#fbd3de,#7a3347) 55%);padding:0 2px}
+.info h3{font-size:21px}
+.bt{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:2px dashed light-dark(#f3c2cf,#6b3a48);display:grid;gap:16px}
+.bt li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center}
+.bt li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--paper)}
+.bt .bl{font-size:15px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.bt .bl.b2{background:#3b8bd0}
+.bt .tm{font:600 27px/1.1 "Num","Cormorant Garamond",serif;letter-spacing:.04em}
+.bt .pl{grid-column:1/-1;font-size:clamp(18px,5.4vw,20px);color:var(--sub);line-height:1.6}
+.bt .pl a{font-size:15px;color:var(--pink);border:1px solid currentColor;border-radius:999px;padding:0 8px;text-decoration:none;margin-left:4px;white-space:nowrap}
+.info .bn{margin-top:14px;font-size:clamp(18px,5.4vw,20px);color:light-dark(#3a3230,#e8e1de)}
+@media(max-width:400px){.info div{padding:16px 16px}.info p{font-size:clamp(18px,5.4vw,20px)}}
+</style>
+<section style="background:var(--paper)">
+  <div class="cal">
+    <p class="en">CALENDAR</p>
+    <div class="mon">2027 . 03</div>
+    <p class="sub">토요일 오후 1시 30분</p>
+    <div class="grid" id="grid"></div>
+    <p class="dday" id="dday">수재 <span style="color:var(--pink)">♥</span> 민정의 결혼식</p>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+
+<style>
+.acc{text-align:left;display:grid;gap:12px}
+.acc details{background:var(--paper);border-radius:12px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:0 20px;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:20px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";color:var(--pink)}
+.acc details[open] summary::after{content:"－"}
+.acc .row{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acc .row small{display:block;font-size:15px;color:var(--sub)}
+.acc .an{color:var(--ink);font-weight:700;font-size:16px}
+.acc .row span{font-size:17px;white-space:nowrap}
+.acc .row .btn{min-height:38px;font-size:15px;padding:0 12px;flex:none}
+.acc .tbd span{color:var(--sub)}
+</style>
+<section>
+  <p class="en">GALLERY</p>
+  <h2>우리의 순간들</h2>
+  <div class="gal" id="gal"></div>
+  <p class="galnote">사진을 누르면 넘겨보며 전체 20장을 볼 수 있어요</p>
+  
 </section>
 
 <style>
@@ -416,10 +410,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .share svg{width:20px;height:20px}
 </style>
 <section style="background:var(--paper)">
-  <p class="en">ACCOUNT</p>
-  <h2>마음 전하실 곳</h2>
-  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-  <div class="acc" id="acc"></div>
+  <p class="en">GUESTBOOK</p>
+  <h2>방명록</h2>
+  <p style="font-size:clamp(18px,5.4vw,20px);color:var(--sub);margin:-14px 0 24px">두 사람에게 <b>따뜻한 축하의 말</b>을 남겨주세요.</p>
+  <div class="scene" id="scene"><canvas id="bg" width="176" height="180"></canvas><div class="crowd" id="crowd"></div><span class="cnt" id="cnt" hidden></span></div>
+  <p class="sc-hint">하객 캐릭터를 누르면 축하 메시지가 보여요</p>
+  <button class="pbtn" id="write">▶ 방명록 남기고 입장하기</button>
+  <button class="more" id="listBtn">전체 메시지 보기</button>
+  <div class="gb" id="gb" hidden></div>
+  <button class="more" id="more" hidden>더보기</button>
+  <p class="sample" id="gbnote" hidden>미리보기 모드예요 · 예시 글이 보이고, 새로 쓴 글은 저장되지 않아요</p>
 </section>
 
 <section>
