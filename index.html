@@ -558,12 +558,18 @@ $('acc').innerHTML=acc.map(([t,rows])=>`<details><summary>${t} 계좌번호</sum
 
 /* ===== 배경음악: 신랑·신부가 준비한 피아노곡 (bgm.mp3) ===== */
 const music=(()=>{
-  const au=new Audio('bgm.mp3');au.loop=true;au.preload='auto';au.volume=.6;
-  let on=false,fade=0;
+  const au=new Audio('bgm.mp3');au.loop=true;au.preload='auto';
+  /* 아이폰(iOS)은 audio.volume 변경을 무시함 → 볼륨 조절 가능 여부를 먼저 확인 */
+  let canVol=false;try{au.volume=.5;canVol=Math.abs(au.volume-.5)<.01}catch(e){}
+  const setV=v=>{if(canVol){try{au.volume=v}catch(e){}}};
+  setV(.6);
+  let on=false,fade=0,cur=.6;
   const ui=()=>{const b=$('mtog');b.classList.toggle('off',!on);b.classList.toggle('play',on);b.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')};
-  const ramp=(to,done)=>{clearInterval(fade);fade=setInterval(()=>{const v=au.volume+(to>au.volume?.05:-.05);if(Math.abs(to-au.volume)<=.05){au.volume=to;clearInterval(fade);done&&done()}else au.volume=Math.min(1,Math.max(0,v))},40)};
-  const start=()=>{au.volume=0;const pr=au.play();on=true;ui();ramp(.6);if(pr&&pr.catch)pr.catch(()=>{on=false;ui()})};
-  const stop=()=>{on=false;ui();ramp(0,()=>{if(!on)au.pause()})};
+  const ramp=(to,done)=>{clearInterval(fade);
+    if(!canVol){cur=to;done&&done();return}
+    fade=setInterval(()=>{if(Math.abs(to-cur)<=.05){cur=to;setV(cur);clearInterval(fade);done&&done()}else{cur=Math.min(1,Math.max(0,cur+(to>cur?.05:-.05)));setV(cur)}},40)};
+  const start=()=>{clearInterval(fade);cur=canVol?0:.6;setV(cur);const pr=au.play();on=true;ui();ramp(.6);if(pr&&pr.catch)pr.catch(()=>{on=false;ui()})};
+  const stop=()=>{on=false;ui();ramp(0,()=>{if(!on){au.pause()}})};
   document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)au.pause();else au.play().catch(()=>{})});
   return {start,stop,toggle:()=>on?stop():start()};
 })();
