@@ -12,22 +12,22 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 다정하고 담백한 초대. 종이 청첩장의 흰 바탕·검은 명조·핑크 크레용을 그대로.
    IDEA: 두 사람이 함께 쓰는 첫 번째 그림일기장.
    PICTURE: 아치형 메인 사진, 크레용 그림일기, 일러스트 약도.
    COLOUR and TYPE: 흰 종이 + 먹색 + 크레용 핑크 + 연두. Gowun Batang / Gaegu / Cormorant.
    LAYOUT: 모바일 한 열(최대 460px), 섹션마다 넉넉한 여백. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1a1a);--paper:light-dark(#faf7f5,#252323);--ink:light-dark(#2b2626,#efe9e6);--sub:light-dark(#7a6f6c,#b3a9a5);--pink:light-dark(#e2577c,#f07c9a);--soft:light-dark(#fcebef,#3a2a2f);--line:light-dark(#ece5e2,#3a3634);--green:light-dark(#7dbb4a,#93c96a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1a1a);--paper:light-dark(#faf7f5,#252323);--ink:light-dark(#2b2626,#efe9e6);--sub:light-dark(#5a504d,#d2c9c5);--pink:light-dark(#e2577c,#f07c9a);--soft:light-dark(#fcebef,#3a2a2f);--line:light-dark(#ece5e2,#3a3634);--green:light-dark(#7dbb4a,#93c96a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{word-break:keep-all;overflow-wrap:break-word;margin:0;background:light-dark(#f1ecea,#121111);color:var(--ink);font:16px/1.75 "Gowun Batang",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{word-break:keep-all;overflow-wrap:break-word;margin:0;background:light-dark(#f1ecea,#121111);color:var(--ink);font:18px/1.8 "Gowun Batang",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh}
 section{padding:64px 26px;text-align:center}
-.en{font:500 15px/1 "Cormorant Garamond",serif;letter-spacing:.18em;color:var(--pink);margin:0 0 8px}
-h2{font-size:22px;font-weight:700;margin:0 0 28px;line-height:1.3}
+.en{font:700 22px/1 "Cormorant Garamond",serif;letter-spacing:.16em;color:light-dark(#d4416a,#f58aa5);margin:0 0 10px}
+h2{font-size:26px;font-weight:700;margin:0 0 28px;line-height:1.3}
 .hand{font-family:"Gaegu",cursive}
 .ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--paper) 0 14px,var(--soft) 14px 28px);color:var(--sub);font-size:14px;line-height:1.5;text-align:center}
 .ph b{display:block;font-size:18px;color:var(--pink)}
@@ -46,12 +46,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
 .ic{position:absolute;left:0;right:0;bottom:max(64px,9vh);padding:0 24px;transition:opacity .5s ease,transform .6s ease}
 .intro.open .ic,.intro.open .spk{opacity:0;transform:translateY(-12px)}
-.ic .t1{font:500 13px "Cormorant Garamond",serif;letter-spacing:.3em;opacity:0;animation:up 1.2s ease forwards .6s}
-.ic .t2{font:400 clamp(42px,12vw,60px)/1.1 "Great Vibes",cursive;margin:10px 0 6px;opacity:0;animation:up 1.4s ease forwards 1s;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.ic .t3{font-size:17px;letter-spacing:.12em;opacity:0;animation:up 1.2s ease forwards 1.5s}
+.ic .t1{font:700 16px "Cormorant Garamond",serif;text-shadow:0 1px 8px rgba(0,0,0,.55);letter-spacing:.3em;opacity:0;animation:up 1.2s ease forwards .6s}
+.ic .t2{font:400 clamp(52px,15vw,72px)/1.1 "Great Vibes",cursive;margin:10px 0 6px;opacity:0;animation:up 1.4s ease forwards 1s;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.ic .t3{font-size:23px;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.55);letter-spacing:.1em;opacity:0;animation:up 1.2s ease forwards 1.5s}
 .ic .t3 span{color:#ffc2d1;margin:0 .35em}
-.ic .t4{font:400 18px "Cormorant Garamond",serif;letter-spacing:.14em;margin-top:6px;opacity:0;animation:up 1.2s ease forwards 1.8s}
-.ob{margin:30px auto 0;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:0 26px;min-height:48px;font-size:15px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative;opacity:0;animation:up 1s ease forwards 2.3s}
+.ic .t4{font:700 22px "Cormorant Garamond",serif;text-shadow:0 1px 10px rgba(0,0,0,.55);letter-spacing:.14em;margin-top:6px;opacity:0;animation:up 1.2s ease forwards 1.8s}
+.ob{margin:30px auto 0;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:0 26px;min-height:48px;font-size:17px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative;opacity:0;animation:up 1s ease forwards 2.3s}
 .ob::before{content:"";position:absolute;inset:-1px;border-radius:999px;border:1px solid #fff;animation:ring 2s ease-out infinite 3s;opacity:0}
 @keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
 .spk{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opened .cover .arch{animation:zoom 1.8s ease both .2s}
 @keyframes zoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 .fab{position:fixed;right:max(12px,calc(50% - 218px));top:12px;z-index:6;display:flex;gap:8px}
-.ptog{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--pink);font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:grid;place-items:center;padding:0}
+.ptog{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--pink);font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:grid;place-items:center;padding:0}
 .ptog svg{width:20px;height:20px}
 .ptog.off{opacity:.5}
 .ptog.play svg{animation:spin 4s linear infinite}
@@ -92,10 +92,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .cover{padding:40px 24px 56px}
 .arc{width:100%;max-width:340px;display:block;margin:0 auto -14px}
-.arc text{font:500 31px "Cormorant Garamond",serif;letter-spacing:.12em;fill:var(--ink)}
+.arc text{font:500 34px "Cormorant Garamond",serif;letter-spacing:.12em;fill:var(--ink)}
 .arch{width:78%;max-width:330px;aspect-ratio:3/4;margin:0 auto;border-radius:999px 999px 0 0;overflow:hidden}
-.when{font:400 21px/1.3 "Cormorant Garamond",serif;letter-spacing:.06em;margin:26px 0 8px}
-.names{font-size:17px;letter-spacing:.08em}
+.when{font:400 24px/1.3 "Cormorant Garamond",serif;letter-spacing:.06em;margin:26px 0 8px}
+.names{font-size:20px;letter-spacing:.08em}
 .names span{color:var(--pink);margin:0 .4em}
 .sample{font-size:12px;color:var(--sub);margin-top:14px}
 </style>
@@ -104,18 +104,19 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="arch ph"><img src="img/main.jpg" alt="손을 잡고 웃고 있는 임수재와 김민정" fetchpriority="high"></div>
   <p class="when">2027. 03. 20 &nbsp;SAT&nbsp; 1:30 PM</p>
   <p class="names">임수재<span>&amp;</span>김민정</p>
-  <p class="names" style="font-size:14px;color:var(--sub);margin-top:4px">명동 라루체 5층 그레이스홀</p>
+  <p class="names" style="font-size:17px;color:var(--sub);margin-top:6px">명동 라루체 5층 그레이스홀</p>
 </section>
 
 <style>
 .inv p.msg{margin:0 0 22px;line-height:2}
+.inv .hl{font-weight:700;color:light-dark(#26724f,#7fd0a6)}
 .parents{display:grid;grid-template-columns:auto auto auto;row-gap:12px;margin:34px auto 0;width:fit-content;align-items:center}
-.parents i{font-style:normal;font-size:15px;color:var(--sub);white-space:nowrap;text-align:left;line-height:1.6}
+.parents i{font-style:normal;font-size:17px;color:var(--sub);white-space:nowrap;text-align:left;line-height:1.6}
 .parents .rel{padding:0 14px 0 6px}
 .parents b{font-weight:700}
 .sg{color:light-dark(#3b8bd0,#86c3f0)!important}
 .sb{color:var(--pink)!important}
-.parents strong{color:var(--ink);font-size:18px;padding-left:14px;text-align:left;white-space:nowrap;border-left:1px solid var(--ink);line-height:1.3}
+.parents strong{color:var(--ink);font-size:21px;padding-left:14px;text-align:left;white-space:nowrap;border-left:1px solid var(--ink);line-height:1.3}
 .diary{margin:44px auto 0;max-width:360px}
 .diary img{width:100%;display:block;border-radius:6px}
 </style>
@@ -123,8 +124,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="en">INVITATION</p>
   <h2>소중한 분들을 초대합니다</h2>
   <p class="msg">맑게 갠 3월의 어느 봄날,<br>저희 두 사람의 빛나는 순간을<br>함께 기록하려 합니다.</p>
-  <p class="msg">부부라는 이름으로 써 내려갈<br>첫 페이지에<br>소중한 분들을 초대합니다.</p>
-  <p class="msg">따뜻한 발걸음으로 오셔서<br>저희의 시작을 축복해 주세요.</p>
+  <p class="msg">부부라는 이름으로 써 내려갈<br>첫 페이지에<br><span class="hl">소중한 분들을 초대합니다.</span></p>
+  <p class="msg">따뜻한 발걸음으로 오셔서<br><span class="hl">저희의 시작을 축복해 주세요.</span></p>
   <div class="parents">
     <i><b class="sg">임훈호 · 유승애</b>의</i><i class="rel">아들</i><strong class="sg">수재</strong>
     <i><b class="sb">김용우 · 예영희</b>의</i><i class="rel">딸</i><strong class="sb">민정</strong>
@@ -133,21 +134,54 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .cal{max-width:330px;margin:0 auto}
-.cal .mon{font:500 22px "Cormorant Garamond",serif;letter-spacing:.1em;margin-bottom:4px}
-.cal .sub{font-size:14px;color:var(--sub);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
-.grid .h{font-size:13px;color:var(--sub);padding-bottom:6px}
+.cal .mon{font:500 26px "Cormorant Garamond",serif;letter-spacing:.1em;margin-bottom:4px}
+.cal .sub{font-size:16px;color:var(--sub);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0;font-size:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.grid .h{font-size:15px;color:var(--sub);padding-bottom:6px}
 .grid .sun{color:var(--pink)}
 .grid span{height:36px;display:grid;place-items:center}
 .grid .day{background:var(--pink);color:#fff;border-radius:50%;width:36px;margin:0 auto;font-weight:700}
-.dday{margin-top:24px;font-size:16px}
-.dday b{color:var(--pink);font-size:20px}
+.dday{margin-top:24px;font-size:18px}
+.dday b{color:var(--pink);font-size:23px}
 .count{display:flex;justify-content:center;gap:10px;margin-top:16px}
-.count div{background:var(--paper);border-radius:10px;padding:10px 0;width:62px}
-.count strong{display:block;font:500 22px/1.1 "Cormorant Garamond",serif}
-.count small{font-size:11px;color:var(--sub)}
+.count div{background:var(--bg);border-radius:10px;padding:10px 0;width:62px}
+.count strong{display:block;font:500 26px/1.1 "Cormorant Garamond",serif}
+.count small{font-size:14px;color:var(--sub)}
 </style>
 <section>
+  <p class="en">INFORMATION</p>
+  <h2>예식 안내</h2>
+  <div class="info">
+    <div><h3>식사</h3><p>예식 후 <b class="mk">뷔페</b>로 준비되어 있습니다.</p></div>
+    <div><h3>화환</h3><p>홀 사정으로 <b class="mk">화환 반입이 불가</b>하오니,<br>축하해 주시는 <b>마음만 소중히 간직</b>하겠습니다.</p></div>
+    <div><h3>울산 ↔ 서울 왕복 버스</h3>
+      <ul class="bt">
+        <li><span class="bl">서울행 출발</span><span class="tm">08:30</span><span class="pl">울산 남구 옥동 635-3<br>옥동구법원부지 공영주차장 <a href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%98%A5%EB%8F%99%20635-3" target="_blank" rel="noopener">지도</a></span></li>
+        <li><span class="bl b2">울산행 복귀</span><span class="tm">16:00</span><span class="pl">라루체 웨딩홀</span></li>
+      </ul>
+      <p class="bn">※ 신부측으로 문의 부탁드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gal button{border:0;padding:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--paper);position:relative}
+.gal .plus{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,15,15,.45);color:#fff;font:500 29px "Cormorant Garamond",serif;letter-spacing:.05em}
+.galnote{font-size:15px;color:var(--sub);margin:14px 0 0}
+.gal .ph b{font-size:15px}
+.gal .ph{font-size:11px}
+.lb{position:fixed;inset:0;background:rgba(10,8,8,.92);display:none;z-index:9;flex-direction:column;justify-content:center}
+.lb.on{display:flex}
+.lb .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb .slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 16px}
+.lb .slide img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:4px;display:block}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;max-width:460px;width:100%;margin:14px auto 0;padding:0 16px}
+.lb .bar button,.lb .x{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;min-width:44px;height:44px;font-size:21px}
+.lb .x{position:absolute;top:14px;right:14px}
+</style>
+<section style="background:var(--paper)">
   <div class="cal">
     <p class="en">CALENDAR</p>
     <div class="mon">2027 . 03</div>
@@ -159,36 +193,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.gal button{border:0;padding:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--paper);position:relative}
-.gal .plus{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,15,15,.45);color:#fff;font:500 26px "Cormorant Garamond",serif;letter-spacing:.05em}
-.galnote{font-size:13px;color:var(--sub);margin:14px 0 0}
-.gal .ph b{font-size:15px}
-.gal .ph{font-size:11px}
-.lb{position:fixed;inset:0;background:rgba(10,8,8,.92);display:none;z-index:9;flex-direction:column;justify-content:center}
-.lb.on{display:flex}
-.lb .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.lb .track::-webkit-scrollbar{display:none}
-.lb .slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 16px}
-.lb .slide img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:4px;display:block}
-.lb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;max-width:460px;width:100%;margin:14px auto 0;padding:0 16px}
-.lb .bar button,.lb .x{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;min-width:44px;height:44px;font-size:18px}
-.lb .x{position:absolute;top:14px;right:14px}
-</style>
-<section style="background:var(--paper)">
-  <p class="en">GALLERY</p>
-  <h2>우리의 순간들</h2>
-  <div class="gal" id="gal"></div>
-  <p class="galnote">사진을 누르면 넘겨보며 전체 20장을 볼 수 있어요</p>
-  
-</section>
-
-<style>
 .map img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
-.addr{margin:18px 0 4px;font-size:18px;font-weight:700}
-.addr2{font-size:14px;color:var(--sub);margin:0}
+.addr{margin:18px 0 4px;font-size:21px;font-weight:700}
+.addr2{font-size:16px;color:var(--sub);margin:0}
 .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 6px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px;padding:0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;padding:0 6px}
 .btn.full{width:100%;margin-top:8px}
 .mapbox{position:relative}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -201,21 +210,75 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wc .wi{position:absolute;left:18px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .25s}
 .wc.go .wi{transform:none}
 .wc .wi svg{width:24px;height:24px}
-.wc h3{font-size:20px;margin:2px 0 8px;display:flex;gap:8px;align-items:center;line-height:1.3}
-.wc h3 em{font-style:normal;font-size:12px;color:#fff;background:#00a5de;border-radius:999px;padding:2px 10px;font-weight:700}
-.wc p{margin:0;font-size:16px;line-height:1.7}
-.wc .muted{color:var(--sub);font-size:14px}
-.walk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
+.wc h3{font-size:23px;margin:2px 0 8px;display:flex;gap:8px;align-items:center;line-height:1.3}
+.wc h3 em{font-style:normal;font-size:15px;color:#fff;background:#00a5de;border-radius:999px;padding:2px 10px;font-weight:700}
+.wc p{margin:0;font-size:18px;line-height:1.7}
+.wc .muted{color:var(--sub);font-size:16px}
+.walk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--sub)}
 .walk .bar{flex:1;height:6px;border-radius:9px;background:light-dark(#e9e2df,#3a3533);overflow:hidden;max-width:180px}
 .walk .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#00a5de,var(--pink));transition:width 1.6s ease .6s}
 .wc.go .walk .bar i{width:100%}
-.wc .big{font-size:18px;font-weight:700}
+.wc .big{font-size:21px;font-weight:700}
 .wc .big mark{background:linear-gradient(transparent 58%,light-dark(#ffd6e0,#5a2f3b) 58%);color:inherit;padding:0 2px}
 .road{position:relative;height:34px;margin-top:12px;border-bottom:2px dashed light-dark(#ddd3cf,#4a4442)}
 .road .car{position:absolute;left:-40px;bottom:2px;width:38px;height:22px;color:var(--pink);transition:left 2.2s cubic-bezier(.3,.1,.2,1) .5s}
 .wc.go .road .car{left:calc(100% - 82px)}
-.road .pk{position:absolute;right:0;bottom:4px;width:28px;height:28px;border-radius:7px;background:#2f6fd6;color:#fff;font:700 17px/28px sans-serif;text-align:center;transform:scale(.6);opacity:.4;transition:transform .4s cubic-bezier(.3,1.8,.5,1) 2.5s,opacity .4s 2.5s}
+.road .pk{position:absolute;right:0;bottom:4px;width:28px;height:28px;border-radius:7px;background:#2f6fd6;color:#fff;font:700 20px/28px sans-serif;text-align:center;transform:scale(.6);opacity:.4;transition:transform .4s cubic-bezier(.3,1.8,.5,1) 2.5s,opacity .4s 2.5s}
 .wc.go .road .pk{transform:none;opacity:1}
+</style>
+<section>
+  <p class="en">GUESTBOOK</p>
+  <h2>방명록</h2>
+  <p style="font-size:17px;color:var(--sub);margin:-14px 0 24px">두 사람에게 <b>따뜻한 축하의 말</b>을 남겨주세요.</p>
+  <div class="scene" id="scene"><canvas id="bg" width="176" height="180"></canvas><div class="crowd" id="crowd"></div><span class="cnt" id="cnt" hidden></span></div>
+  <p class="sc-hint">하객 캐릭터를 누르면 축하 메시지가 보여요</p>
+  <button class="pbtn" id="write">▶ 방명록 남기고 입장하기</button>
+  <button class="more" id="listBtn">전체 메시지 보기</button>
+  <div class="gb" id="gb" hidden></div>
+  <button class="more" id="more" hidden>더보기</button>
+  <p class="sample" id="gbnote" hidden>미리보기 모드예요 · 예시 글이 보이고, 새로 쓴 글은 저장되지 않아요</p>
+</section>
+
+<style>
+.info{display:grid;gap:12px;text-align:left}
+.info div{background:var(--paper);border-radius:12px;padding:18px 20px}
+.info h3{margin:0 0 4px;font-size:18px;color:var(--pink)}
+.info p{margin:0;font-size:17px;text-wrap:pretty}
+.mk{background:linear-gradient(transparent 55%,light-dark(#fbd3de,#7a3347) 55%);padding:0 2px}
+.info h3{font-size:21px}
+.bt{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:2px dashed light-dark(#f3c2cf,#6b3a48);display:grid;gap:16px}
+.bt li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center}
+.bt li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--paper)}
+.bt .bl{font-size:15px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.bt .bl.b2{background:#3b8bd0}
+.bt .tm{font:600 27px/1.1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.bt .pl{grid-column:1/-1;font-size:17px;color:var(--sub);line-height:1.6}
+.bt .pl a{font-size:15px;color:var(--pink);border:1px solid currentColor;border-radius:999px;padding:0 8px;text-decoration:none;margin-left:4px;white-space:nowrap}
+.info .bn{margin-top:14px;font-size:17px;color:light-dark(#3a3230,#e8e1de)}
+@media(max-width:400px){.info div{padding:16px 16px}.info p{font-size:17px}}
+</style>
+<section style="background:var(--paper)">
+  <p class="en">GALLERY</p>
+  <h2>우리의 순간들</h2>
+  <div class="gal" id="gal"></div>
+  <p class="galnote">사진을 누르면 넘겨보며 전체 20장을 볼 수 있어요</p>
+  
+</section>
+
+
+<style>
+.acc{text-align:left;display:grid;gap:12px}
+.acc details{background:var(--bg);border-radius:12px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:0 20px;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";color:var(--pink)}
+.acc details[open] summary::after{content:"－"}
+.acc .row{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acc .row small{display:block;font-size:15px;color:var(--sub)}
+.acc .an{color:var(--ink);font-weight:700;font-size:16px}
+.acc .row span{font-size:17px;white-space:nowrap}
+.acc .row .btn{min-height:38px;font-size:15px;padding:0 12px;flex:none}
+.acc .tbd span{color:var(--sub)}
 </style>
 <section class="map">
   <p class="en">LOCATION</p>
@@ -252,61 +315,6 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
   </div>
-</section>
-
-<style>
-.info{display:grid;gap:12px;text-align:left}
-.info div{background:var(--bg);border-radius:12px;padding:18px 20px}
-.info h3{margin:0 0 4px;font-size:16px;color:var(--pink)}
-.info p{margin:0;font-size:15px;text-wrap:pretty}
-.info h3{font-size:18px}
-.bt{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:2px dashed light-dark(#f3c2cf,#6b3a48);display:grid;gap:16px}
-.bt li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center}
-.bt li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--bg)}
-.bt .bl{font-size:12px;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.bt .bl.b2{background:#3b8bd0}
-.bt .tm{font:600 24px/1.1 "Cormorant Garamond",serif;letter-spacing:.04em}
-.bt .pl{grid-column:1/-1;font-size:14.5px;color:var(--sub);line-height:1.6}
-.bt .pl a{font-size:12px;color:var(--pink);border:1px solid currentColor;border-radius:999px;padding:0 8px;text-decoration:none;margin-left:4px;white-space:nowrap}
-.info .bn{margin-top:14px;font-size:14px;color:var(--sub)}
-@media(max-width:400px){.info div{padding:16px 16px}.info p{font-size:14.5px}}
-</style>
-<section style="background:var(--paper)">
-  <p class="en">INFORMATION</p>
-  <h2>예식 안내</h2>
-  <div class="info">
-    <div><h3>식사</h3><p>예식 후 <b>뷔페</b>로 준비되어 있습니다.</p></div>
-    <div><h3>화환</h3><p>홀 사정으로 <b>화환 반입이 불가</b>하오니,<br>축하해 주시는 <b>마음만 소중히 간직</b>하겠습니다.</p></div>
-    <div><h3>울산 ↔ 서울 왕복 버스</h3>
-      <ul class="bt">
-        <li><span class="bl">서울 출발</span><span class="tm">08:30</span><span class="pl">울산 남구 옥동 635-3<br>옥동구법원부지 공영주차장 <a href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%98%A5%EB%8F%99%20635-3" target="_blank" rel="noopener">지도</a></span></li>
-        <li><span class="bl b2">울산 복귀</span><span class="tm">16:00</span><span class="pl">라루체 웨딩홀</span></li>
-      </ul>
-      <p class="bn">※ 신부측 문의 부탁드립니다.</p>
-    </div>
-  </div>
-</section>
-
-
-<style>
-.acc{text-align:left;display:grid;gap:12px}
-.acc details{background:var(--bg);border-radius:12px;overflow:hidden}
-.acc summary{list-style:none;cursor:pointer;padding:0 20px;min-height:54px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"＋";color:var(--pink)}
-.acc details[open] summary::after{content:"－"}
-.acc .row{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.acc .row small{display:block;font-size:13px;color:var(--sub)}
-.acc .an{color:var(--ink);font-weight:700;font-size:14px}
-.acc .row span{font-size:15px;white-space:nowrap}
-.acc .row .btn{min-height:38px;font-size:13px;padding:0 12px;flex:none}
-.acc .tbd span{color:var(--sub)}
-</style>
-<section style="background:var(--paper)">
-  <p class="en">ACCOUNT</p>
-  <h2>마음 전하실 곳</h2>
-  <p style="font-size:14px;color:var(--sub);margin:-14px 0 24px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-  <div class="acc" id="acc"></div>
 </section>
 
 <style>
@@ -401,24 +409,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .md .acts button[type=submit]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
 .md .err{color:var(--pink);font-size:13px;min-height:1em;margin:0}
 .share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.share button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.share button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
 .share .kk{background:#fee500;border-color:#fee500;color:#191919;font-weight:700}
 .share svg{width:20px;height:20px}
 </style>
-<section>
-  <p class="en">GUESTBOOK</p>
-  <h2>방명록</h2>
-  <p style="font-size:14px;color:var(--sub);margin:-14px 0 24px">두 사람에게 <b>따뜻한 축하의 말</b>을 남겨주세요.</p>
-  <div class="scene" id="scene"><canvas id="bg" width="176" height="180"></canvas><div class="crowd" id="crowd"></div><span class="cnt" id="cnt" hidden></span></div>
-  <p class="sc-hint">하객 캐릭터를 누르면 축하 메시지가 보여요</p>
-  <button class="pbtn" id="write">▶ 방명록 남기고 입장하기</button>
-  <button class="more" id="listBtn">전체 메시지 보기</button>
-  <div class="gb" id="gb" hidden></div>
-  <button class="more" id="more" hidden>더보기</button>
-  <p class="sample" id="gbnote" hidden>미리보기 모드예요 · 예시 글이 보이고, 새로 쓴 글은 저장되지 않아요</p>
+<section style="background:var(--paper)">
+  <p class="en">ACCOUNT</p>
+  <h2>마음 전하실 곳</h2>
+  <p style="font-size:17px;color:var(--sub);margin:-14px 0 24px">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+  <div class="acc" id="acc"></div>
 </section>
 
-<section style="background:var(--paper)">
+<section>
   <p class="en">SHARE</p>
   <h2>청첩장 공유하기</h2>
   <div class="share">
@@ -464,10 +466,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 footer{padding:56px 24px 72px;text-align:center}
-footer p{margin:0;font-size:15px;color:var(--sub)}
-footer .hand{font-size:24px;color:var(--pink);margin-top:10px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;transition:.25s;pointer-events:none;z-index:10}
+footer p{margin:0;font-size:17px;color:var(--sub)}
+footer .hand{font-size:27px;color:var(--pink);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:16px;transition:.25s;pointer-events:none;z-index:10}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* 글씨 키우기 (어른들이 보기 편하게): 핵심 정보는 굵게, 버튼은 크게 */
+.ob{font-weight:700;min-height:56px;padding:0 32px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.names,.when,.addr,.wc h3,.info h3,.bt .tm,.parents strong,.dday b,.cal .mon,.count strong{font-weight:700}
+.btn,.acc .row .btn{min-height:44px;font-weight:700}
+.share button{min-height:50px;font-weight:700}
+.grid .h{font-weight:700}
 </style>
 <footer>
   <p>저희의 첫 페이지에 함께 해주심에 감사드립니다.</p>
